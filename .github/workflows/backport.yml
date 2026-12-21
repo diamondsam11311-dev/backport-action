@@ -4,7 +4,9 @@ on:
     types: [closed]
   issue_comment:
     types: [created]
-permissions: {} # the job uses the backport-action app's token, not GITHUB_TOKEN
+permissions:
+  contents: write        # push backport branches
+  pull-requests: write   # open backport PRs and comment
 jobs:
   backport:
     name: Backport pull request
